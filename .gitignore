@@ -1,0 +1,37 @@
+# --- datasets (do NOT commit) ---
+data/
+
+# --- virtualenvs / local Python ---
+env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.ipynb_checkpoints/
+
+# --- experiment tracking artefacts (wandb caches runs + payloads locally) ---
+wandb/
+
+# --- unused model weights (only best-fold checkpoints are committed) ---
+# NB: convnext_tiny_fold1.pth is ~106 MB, over GitHub's 100 MB hard limit —
+# deliberately not shipped.  Retrain via `python experiment_run.py` or request
+# from the author if you need it to reproduce ConvNeXt XAI on new images.
+checkpoints/*.pth
+!checkpoints/efficientnetv2s_fold1.pth
+!checkpoints/dinov2_fold4.pth
+
+# --- debug / scratch ---
+tea_debug.log
+*.log
+
+# --- OS / editor cruft ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+.claude/
